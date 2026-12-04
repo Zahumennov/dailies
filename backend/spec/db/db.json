@@ -1,0 +1,97 @@
+{
+  "version": 2,
+  "offset": 0,
+  "schema": [
+    {
+      "name": "members",
+      "namespace": "dailies",
+      "id": 0,
+      "type": 1,
+      "version": 1,
+      "versionField": null,
+      "indexes": [],
+      "schema": "@dailies/member",
+      "derived": false,
+      "key": [
+        "key"
+      ],
+      "trigger": null
+    },
+    {
+      "name": "invites",
+      "namespace": "dailies",
+      "id": 1,
+      "type": 1,
+      "version": 1,
+      "versionField": null,
+      "indexes": [],
+      "schema": "@dailies/invite",
+      "derived": false,
+      "key": [
+        "id"
+      ],
+      "trigger": null
+    },
+    {
+      "name": "videos",
+      "namespace": "dailies",
+      "id": 2,
+      "type": 1,
+      "version": 1,
+      "versionField": null,
+      "indexes": [],
+      "schema": "@dailies/video",
+      "derived": false,
+      "key": [
+        "id"
+      ],
+      "trigger": null
+    },
+    {
+      "name": "notes",
+      "namespace": "dailies",
+      "id": 3,
+      "type": 1,
+      "version": 1,
+      "versionField": null,
+      "indexes": [
+        "@dailies/notes-by-video"
+      ],
+      "schema": "@dailies/note",
+      "derived": false,
+      "key": [
+        "id"
+      ],
+      "trigger": null
+    },
+    {
+      "name": "notes-by-video",
+      "namespace": "dailies",
+      "id": 4,
+      "type": 2,
+      "version": 1,
+      "collection": "@dailies/notes",
+      "unique": false,
+      "deprecated": false,
+      "key": [
+        "videoId",
+        "time"
+      ]
+    },
+    {
+      "name": "verdicts",
+      "namespace": "dailies",
+      "id": 5,
+      "type": 1,
+      "version": 2,
+      "versionField": null,
+      "indexes": [],
+      "schema": "@dailies/verdict",
+      "derived": false,
+      "key": [
+        "videoId"
+      ],
+      "trigger": null
+    }
+  ]
+}

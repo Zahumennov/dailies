@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Only files shipped with the app may load: no remote scripts or styles.
+         Video is the one exception: it comes from the backend's blob server,
+         which listens only on this machine. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; media-src http://127.0.0.1:*"
+    />
+    <title>Dailies</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- The Dailies mark: a D with the playhead running through its spine.
+         The app icon in design/icon.svg uses the same two shapes. -->
+    <svg width="0" height="0" class="defs">
+      <symbol id="mark" viewBox="0 0 100 100">
+        <path
+          class="mark-letter"
+          fill-rule="evenodd"
+          d="M26 22h24a28 28 0 0 1 0 56H26zM43 38v24h7a12 12 0 0 0 0-24z"
+        />
+        <path
+          class="mark-playhead"
+          d="M21.5 7h26a2 2 0 0 1 2 2v6a2 2 0 0 1-.8 1.6l-11.45 8.9V88a2.75 2.75 0 0 1-5.5 0V25.5L20.3 16.6a2 2 0 0 1-.8-1.6V9a2 2 0 0 1 2-2z"
+        />
+      </symbol>
+    </svg>
+
+    <header id="titlebar">
+      <span class="brand">
+        <svg class="mark"><use href="#mark" /></svg>
+        Dailies
+      </span>
+      <span id="presence" hidden><i class="dot"></i><span id="presence-text"></span></span>
+      <span class="spacer"></span>
+      <span id="version"></span>
+      <button id="update-button" class="button primary" hidden>Restart to update</button>
+      <button id="invite-button" class="button" hidden>Invite</button>
+    </header>
+
+    <!-- Shown until the backend has said anything at all. -->
+    <main id="starting" class="entry">
+      <svg class="mark hero-mark pulsing"><use href="#mark" /></svg>
+      <p class="lead">Opening Dailies</p>
+    </main>
+
+    <!-- The backend cannot open its data yet and keeps trying by itself. -->
+    <main id="unavailable" class="entry" hidden>
+      <svg class="mark hero-mark pulsing"><use href="#mark" /></svg>
+      <h1>Waiting for your data</h1>
+      <p class="lead">
+        Another copy of Dailies seems to be open or still closing. Close it and this window
+        continues by itself.
+      </p>
+      <p class="hint" id="unavailable-reason"></p>
+    </main>
+
+    <!-- First screen: no room yet. -->
+    <main id="no-room" class="entry" hidden>
+      <svg class="mark hero-mark"><use href="#mark" /></svg>
+      <h1>Review video drafts together</h1>
+      <p class="lead">
+        Your video plays straight from your laptop to theirs. No upload, no account, no server in
+        between.
+      </p>
+
+      <div class="choices">
+        <section class="choice">
+          <h2>Start a room</h2>
+          <p>You get an invite code to send to your reviewer.</p>
+          <button id="create-room" class="button primary">Create a room</button>
+        </section>
+
+        <section class="choice">
+          <h2>Join a room</h2>
+          <p>Paste the invite code you were sent.</p>
+          <form id="join-form">
+            <input id="invite-input" placeholder="Invite code" autocomplete="off" required />
+            <button class="button">Join</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <main id="joining" class="entry" hidden>
+      <svg class="mark hero-mark pulsing"><use href="#mark" /></svg>
+      <h1>Connecting to the host</h1>
+      <p class="lead">Their Dailies has to be open. This usually takes a few seconds.</p>
+    </main>
+
+    <!-- The room: drafts, the frame with its timeline, notes. -->
+    <main id="in-room" class="room" hidden>
+      <aside class="rail">
+        <h2>Drafts</h2>
+        <ul id="videos"></ul>
+        <p id="no-videos" class="hint"></p>
+        <button id="add-video" class="drop" hidden>Drop a video here, or click to choose</button>
+        <input id="video-file" type="file" accept="video/*" hidden />
+
+        <div class="people">
+          <h2>In this room</h2>
+          <ul id="members"></ul>
+        </div>
+      </aside>
+
+      <section id="stage" class="stage empty">
+        <div id="viewer">
+          <video id="player" hidden></video>
+          <div id="viewer-empty">
+            <svg class="mark"><use href="#mark" /></svg>
+            <p id="viewer-empty-text"></p>
+          </div>
+          <div id="pin" hidden>
+            <span class="time" id="pin-time"></span><span id="pin-text"></span>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button id="play" class="play" aria-label="Play or pause"></button>
+          <span class="clock"
+            ><span id="clock-now">0:00</span><span id="clock-total"> / 0:00</span></span
+          >
+          <button id="speed" class="speed" title="Playback speed">1×</button>
+          <span id="source" class="source"></span>
+        </div>
+
+        <div id="timeline" title="Click or drag to jump">
+          <div id="ruler"></div>
+          <div id="filmstrip"></div>
+          <div id="buffer"></div>
+          <div id="timeline-markers"></div>
+          <div id="playhead"></div>
+        </div>
+      </section>
+
+      <aside class="notes-panel">
+        <h2><span id="notes-title">Notes</span><span id="notes-count"></span></h2>
+
+        <!-- The reviewer's decision on the open draft. Reviewers get the two
+             buttons; the host sees what was decided. -->
+        <div id="verdict" hidden>
+          <span id="verdict-text"></span>
+          <span id="verdict-buttons">
+            <button id="verdict-changes" class="button">Needs changes</button>
+            <button id="verdict-approved" class="button">Approve</button>
+          </span>
+        </div>
+        <ul id="notes"></ul>
+        <p id="no-notes" class="hint"></p>
+
+        <form id="note-form" class="composer" hidden>
+          <textarea
+            id="note-input"
+            rows="2"
+            placeholder="Write a note about this moment"
+            required
+          ></textarea>
+          <footer>
+            <span>Pinned to <span class="time" id="note-time">0:00</span></span>
+            <button id="add-note" class="button primary">Add note</button>
+          </footer>
+        </form>
+      </aside>
+
+      <div id="drop-overlay" hidden>Drop to add this draft to the room</div>
+    </main>
+
+    <dialog id="invite-dialog">
+      <h2>Invite a reviewer</h2>
+      <p>Send this code over a channel you trust. It works once.</p>
+      <textarea id="invite-code" readonly rows="3"></textarea>
+      <footer>
+        <button id="close-invite" class="button">Done</button>
+        <button id="copy-invite" class="button primary">Copy code</button>
+      </footer>
+    </dialog>
+
+    <p id="error" role="alert" hidden></p>
+    <p id="notice" role="status" hidden></p>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

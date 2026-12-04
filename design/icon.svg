@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The Dailies app icon. Apple's grid for macOS: a 1024 canvas with an
+       824 rounded tile in the middle, so the system does not have to wrap it. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232d22" />
+      <stop offset="1" stop-color="#050a06" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.1" r="0.9">
+      <stop offset="0" stop-color="#b0d944" stop-opacity="0.22" />
+      <stop offset="0.6" stop-color="#b0d944" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.34" />
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.04" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#cfd5c8" />
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdf05f" />
+      <stop offset="1" stop-color="#97c232" />
+    </linearGradient>
+    <filter id="lift" color-interpolation-filters="sRGB" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#000" flood-opacity="0.55" />
+    </filter>
+    <filter id="ground" color-interpolation-filters="sRGB" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="1.2" stdDeviation="1.6" flood-color="#000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Everything is drawn on a 100 x 100 grid and scaled to the 824 tile. -->
+  <g transform="translate(100 100) scale(8.24)">
+    <g filter="url(#ground)">
+      <rect width="100" height="100" rx="22.4" fill="url(#tile)" />
+    </g>
+    <rect width="100" height="100" rx="22.4" fill="url(#glow)" />
+    <rect x="0.6" y="0.6" width="98.8" height="98.8" rx="21.8" fill="none" stroke="url(#edge)" stroke-width="1.2" />
+
+    <g filter="url(#lift)">
+      <!-- the letter D -->
+      <path fill="url(#paper)" fill-rule="evenodd" d="M26 22h24a28 28 0 0 1 0 56H26zM43 38v24h7a12 12 0 0 0 0-24z" />
+      <!-- the playhead through its spine; the dark outline separates the two -->
+      <path fill="url(#lime)" stroke="#0b110c" stroke-width="3" paint-order="stroke" d="M21.5 7h26a2 2 0 0 1 2 2v6a2 2 0 0 1-.8 1.6l-11.45 8.9V88a2.75 2.75 0 0 1-5.5 0V25.5L20.3 16.6a2 2 0 0 1-.8-1.6V9a2 2 0 0 1 2-2z" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "offset": 0,
+  "schema": [
+    {
+      "id": 0,
+      "name": "@dailies/add-member",
+      "requestType": "@dailies/add-member-request",
+      "version": 1
+    },
+    {
+      "id": 1,
+      "name": "@dailies/add-invite",
+      "requestType": "@dailies/invite",
+      "version": 1
+    },
+    {
+      "id": 2,
+      "name": "@dailies/add-video",
+      "requestType": "@dailies/video",
+      "version": 1
+    },
+    {
+      "id": 3,
+      "name": "@dailies/add-note",
+      "requestType": "@dailies/add-note-request",
+      "version": 1
+    },
+    {
+      "id": 4,
+      "name": "@dailies/set-verdict",
+      "requestType": "@dailies/set-verdict-request",
+      "version": 2
+    }
+  ]
+}

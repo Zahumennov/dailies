@@ -1,0 +1,98 @@
+{
+  "name": "dailies",
+  "productName": "Dailies",
+  "version": "1.1.4",
+  "upgrade": "pear://1gm9qcq9irht9hty4mdggtcgibgj9mysdi9izgh34edw5icikoto",
+  "description": "A private peer-to-peer review room for video drafts",
+  "license": "Apache-2.0",
+  "author": "Dmytro Zahumennov",
+  "type": "commonjs",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron-forge start -- --no-updates",
+    "lint": "prettier --check . && lunte",
+    "format": "prettier --write . && lunte --fix",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "setup": "npm install --ignore-scripts && node node_modules/electron/install.js && npm run setup:dmg",
+    "setup:dmg": "cd node_modules/macos-alias && node-gyp rebuild && cd ../fs-xattr && node-gyp rebuild",
+    "test": "brittle-bare test/*.test.js",
+    "schema": "node backend/schema.js",
+    "test:node": "brittle-node test/*.test.js",
+    "icon": "./design/make-icon.sh",
+    "cli": "bare cli/main.js"
+  },
+  "dependencies": {
+    "autobase": "7.28.2",
+    "b4a": "1.9.0",
+    "bare-fs": "4.8.7",
+    "bare-os": "3.9.4",
+    "bare-path": "3.1.3",
+    "bare-process": "4.5.1",
+    "bare-storage": "1.1.1",
+    "blind-pairing": "2.3.1",
+    "corestore": "7.16.1",
+    "framed-stream": "1.0.1",
+    "graceful-goodbye": "1.3.3",
+    "hyperblobs": "2.13.0",
+    "hypercore-blob-server": "1.15.1",
+    "hypercore-crypto": "3.7.0",
+    "hyperdb": "6.11.2",
+    "hyperdispatch": "1.6.0",
+    "hyperschema": "1.26.2",
+    "hyperswarm": "4.17.2",
+    "paparam": "1.15.0",
+    "pear-mobile": "4.3.0",
+    "pear-runtime": "1.4.0",
+    "ready-resource": "1.2.0",
+    "which-runtime": "1.4.0",
+    "z32": "1.1.0"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "8.0.1",
+    "@electron-forge/maker-dmg": "8.0.1",
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource/space-mono": "5.3.0",
+    "bare": "1.39.0",
+    "bare-http1": "4.6.3",
+    "brittle": "4.6.0",
+    "electron": "42.11.18",
+    "electron-forge-plugin-prune-prebuilds": "2.0.0",
+    "electron-forge-plugin-universal-prebuilds": "2.0.0",
+    "hyperdht": "6.36.0",
+    "lunte": "1.8.6",
+    "node-gyp": "12.4.0",
+    "pear-link": "5.0.1",
+    "prettier": "3.10.1",
+    "prettier-config-holepunch": "2.0.0"
+  },
+  "imports": {
+    "pear-runtime": {
+      "ios": "pear-mobile",
+      "android": "pear-mobile",
+      "simulator": "pear-mobile",
+      "default": "pear-runtime"
+    },
+    "fs": {
+      "bare": "bare-fs",
+      "default": "fs"
+    },
+    "path": {
+      "bare": "bare-path",
+      "default": "path"
+    },
+    "http": {
+      "bare": "bare-http1",
+      "default": "http"
+    },
+    "os": {
+      "bare": "bare-os",
+      "default": "os"
+    },
+    "process": {
+      "bare": "bare-process",
+      "default": "process"
+    }
+  }
+}

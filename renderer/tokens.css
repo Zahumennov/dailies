@@ -1,0 +1,60 @@
+/* Design tokens: every colour, font and size the app uses, named once.
+   The palette follows the Pear ecosystem (dark green-black, one lime accent).
+   Lime has a single meaning in this app: "there is a note here", plus the
+   one main button on a screen. */
+
+@font-face {
+  font-family: 'Inter';
+  src:
+    url('fonts/inter-latin-wght-normal.woff2') format('woff2'),
+    url('fonts/inter-cyrillic-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  src: url('fonts/space-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  src: url('fonts/space-mono-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+}
+
+:root {
+  /* Surfaces, from the deepest to the most raised. */
+  --ink: #050b06;
+  --well: #0c110d;
+  --surface: #161a16;
+  --panel: #212121;
+  --raised: #2b2d2a;
+
+  --line: #ffffff14;
+  --line-strong: #ffffff24;
+
+  --lime: #b0d944;
+  --lime-soft: #b0d94429;
+  --danger: #ff7a6b;
+
+  /* Text, from the loudest to the quietest. */
+  --paper: #f3f5ee;
+  --text: #dfe3da;
+  --muted: #8d948c;
+  --faint: #5f665e;
+
+  --font-text: 'Inter', -apple-system, sans-serif;
+  --font-time: 'Space Mono', ui-monospace, monospace; /* timecodes only */
+
+  --size-small: 12px;
+  --size-text: 13px;
+  --size-large: 15px;
+  --size-title: 30px;
+
+  --radius-small: 4px;
+  --radius: 8px;
+  --radius-large: 12px;
+
+  --titlebar-height: 44px;
+}
