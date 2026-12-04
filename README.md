@@ -8,6 +8,8 @@ A private review room for video drafts. You drop a video in, send one invite cod
 
 ![The reviewer's window: the draft, its timeline with note flags, the notes and the verdict](docs/screenshot.png)
 
+**Watch the 3-minute walkthrough:** https://youtu.be/wxUTM1uqpKA
+
 In film, _dailies_ are the raw footage of the day, watched together the next morning. This app is for the same moment in any video work: the draft is not ready to publish, it is too big or too private for a public link, and you need one person to tell you what to fix.
 
 Dailies is a desktop app built on [Pear](https://docs.pears.com) and the Holepunch stack. It installs from a `pear://` link and updates itself over the same peer-to-peer network.
@@ -27,7 +29,7 @@ The first line installs the `pear` command line tool. The second line matters on
 
 On a clean Mac this took about a minute and a half from an empty terminal to the app window. The build is not signed with an Apple Developer ID; on the test Mac it opened without a Gatekeeper dialog. If macOS does object, right-click the app and choose Open.
 
-The link is served around the clock by a small server whose only job is `pear seed`, so it works whether or not my laptop is on.
+A `pear://` link works only while at least one machine that holds the app is online. While I was building and testing Dailies, a small server ran `pear seed` around the clock (see [the seeder](#the-seeder-used-during-testing)). That server is switched off now, so if the link does not resolve, run the app from source: see [Develop](#develop).
 
 ## Try it
 
@@ -173,9 +175,9 @@ There are two links on purpose. **Stage** is the development line: every attempt
 
 The third step in a team is `pear multisig`: a release has to be signed by a quorum of people's keys instead of one laptop's. It needs at least three machines, so for this project it is described here and not used.
 
-### The always-on seeder
+### The seeder used during testing
 
-Peer-to-peer does not mean "always available". Someone has to be online holding the data. For app updates that is a $6 server running one systemd service:
+Peer-to-peer does not mean "always available". Someone has to be online holding the data. During testing that was a $6 server running one systemd service (it is switched off now):
 
 ```ini
 [Service]
@@ -304,7 +306,7 @@ docs/findings.md    bugs and rough edges I hit in Pear
 
 ## What else is in here
 
-- An always-on seeder on a VPS, so the install link does not depend on my laptop.
+- An always-on seeder on a VPS during testing, so the install link did not depend on my laptop.
 - A second client on the same backend, the terminal one, with tests.
 - The same test suite running on both Bare and Node.
 - Encrypted video, which the example it started from does not have.
